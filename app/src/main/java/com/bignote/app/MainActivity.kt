@@ -81,6 +81,7 @@ class MainActivity : ComponentActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: android.text.Editable?) {
                 prefs.edit().putString("text", s?.toString() ?: "").apply()
+                NoteWidget.updateAll(this@MainActivity)
             }
         })
     }
