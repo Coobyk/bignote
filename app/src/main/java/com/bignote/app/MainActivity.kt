@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.EditText
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
@@ -25,6 +26,14 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
 
+        val surface = MaterialColors.getColor(window.decorView, com.google.android.material.R.attr.colorSurface)
+        val onSurface = MaterialColors.getColor(window.decorView, com.google.android.material.R.attr.colorOnSurface)
+        val onSurfaceVariant = MaterialColors.getColor(window.decorView, com.google.android.material.R.attr.colorOnSurfaceVariant)
+
+        val container = FrameLayout(this).apply {
+            setBackgroundColor(surface)
+        }
+
         editor = EditText(this).apply {
             textSize = 36f
             setPadding(48, 48, 48, 48)
@@ -33,27 +42,28 @@ class MainActivity : ComponentActivity() {
             background = null
             setLineSpacing(0f, 1.2f)
             hint = "Write it down…"
+            setTextColor(onSurface)
+            setHintTextColor(onSurfaceVariant)
         }
 
-        setContentView(editor)
+        container.addView(editor, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        ))
 
-        val surface = MaterialColors.getColor(editor, com.google.android.material.R.attr.colorSurface)
-        val onSurface = MaterialColors.getColor(editor, com.google.android.material.R.attr.colorOnSurface)
-        val onSurfaceVariant = MaterialColors.getColor(editor, com.google.android.material.R.attr.colorOnSurfaceVariant)
+        setContentView(container)
 
-        editor.setBackgroundColor(surface)
-        editor.setTextColor(onSurface)
-        editor.setHintTextColor(onSurfaceVariant)
-        window.decorView.setBackgroundColor(surface)
+        ViewCompat.setOnApplyWindowInsetsListener(container) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                        WindowInsetsCompat.Type.displayCutout()
+            )
+            editor.updatePadding(top = 48 + bars.top, bottom = 48 + bars.bottom)
+            insets
+        }
 
         val prefs = getSharedPreferences("bignote", MODE_PRIVATE)
         editor.setText(prefs.getString("text", ""))
-
-        ViewCompat.setOnApplyWindowInsetsListener(editor) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(top = 48 + bars.top, bottom = 48 + bars.bottom)
-            insets
-        }
 
         editor.post {
             editor.requestFocus()
