@@ -32,14 +32,15 @@ class MainActivity : ComponentActivity() {
 
         val container = FrameLayout(this).apply {
             setBackgroundColor(surface)
+            clipToPadding = false
+            clipChildren = false
         }
 
         editor = EditText(this).apply {
             textSize = 36f
-            setPadding(48, 48, 48, 48)
             gravity = Gravity.TOP or Gravity.START
-            isVerticalScrollBarEnabled = true
             background = null
+            isVerticalScrollBarEnabled = false
             setLineSpacing(0f, 1.2f)
             hint = "Write it down…"
             setTextColor(onSurface)
@@ -58,7 +59,12 @@ class MainActivity : ComponentActivity() {
                 WindowInsetsCompat.Type.systemBars() or
                         WindowInsetsCompat.Type.displayCutout()
             )
-            editor.updatePadding(top = 48 + bars.top, bottom = 48 + bars.bottom)
+            view.updatePadding(
+                left = 48,
+                top = 48 + bars.top,
+                right = 48,
+                bottom = 48 + bars.bottom
+            )
             insets
         }
 
