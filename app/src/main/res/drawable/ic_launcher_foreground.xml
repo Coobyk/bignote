@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- A big "N" letter as icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,72V36h8.5l15,22.5V36H70v36h-8.5L46.5,49.5V72H38z"/>
+</vector>
