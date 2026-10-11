@@ -70,6 +70,13 @@ class ColorPickerWidget : AppWidgetProvider() {
             ColorEntry("surfaceContainerLowest", MR.attr.colorSurfaceContainerLowest),
             ColorEntry("outline", MR.attr.colorOutline),
             ColorEntry("outlineVariant", MR.attr.colorOutlineVariant),
+            // Best matches for Nothing OS tint (#FBEDF3)
+            ColorEntry("BEST tc25 scl75", 0, listOf(MR.attr.colorTertiaryContainer, MR.attr.colorSurfaceContainerLow), listOf(0.25f, 0.75f)),
+            ColorEntry("tc28 scl72", 0, listOf(MR.attr.colorTertiaryContainer, MR.attr.colorSurfaceContainerLow), listOf(0.28f, 0.72f)),
+            ColorEntry("tc30 scl70", 0, listOf(MR.attr.colorTertiaryContainer, MR.attr.colorSurfaceContainerLow), listOf(0.30f, 0.70f)),
+            ColorEntry("surf65 tc35", 0, listOf(MR.attr.colorSurface, MR.attr.colorTertiaryContainer), listOf(0.65f, 0.35f)),
+            ColorEntry("surf62 tc38", 0, listOf(MR.attr.colorSurface, MR.attr.colorTertiaryContainer), listOf(0.62f, 0.38f)),
+            ColorEntry("surf60 tc40", 0, listOf(MR.attr.colorSurface, MR.attr.colorTertiaryContainer), listOf(0.60f, 0.40f)),
             // Blends of the three containers
             ColorEntry("mix 3equal", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(1f, 1f, 1f)),
             ColorEntry("mix P60 S25 T15", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.60f, 0.25f, 0.15f)),
