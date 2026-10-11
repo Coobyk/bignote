@@ -6,21 +6,14 @@
     android:padding="12dp"
     android:background="@drawable/widget_background">
 
-    <ScrollView
+    <TextView
+        android:id="@+id/widget_text"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scrollbars="none"
-        android:fadeScrollbars="true">
-
-        <TextView
-            android:id="@+id/widget_text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="18sp"
-            android:textColor="#FFFFFFFF"
-            android:lineSpacingMultiplier="1.2"
-            android:maxLines="20"
-            android:ellipsize="end"
-            android:text="Write it down…" />
-    </ScrollView>
+        android:textSize="18sp"
+        android:textColor="#FFFFFFFF"
+        android:lineSpacingMultiplier="1.2"
+        android:maxLines="30"
+        android:ellipsize="end"
+        android:text="Write it down…" />
 </LinearLayout>
