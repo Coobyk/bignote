@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.view.ContextThemeWrapper
 import android.widget.RemoteViews
 import com.google.android.material.R as MR
@@ -101,16 +102,19 @@ class ColorPickerWidget : AppWidgetProvider() {
             val onSurface = resolveColor(themed, MR.attr.colorOnSurface)
 
             val views = RemoteViews(context.packageName, com.coobyk.bignote.R.layout.widget_color_picker)
-            views.setInt(com.coobyk.bignote.R.id.color_widget_container, "setBackgroundColor", surface)
-            views.setTextColor(com.coobyk.bignote.R.id.color_name, onSurface)
 
             if (colorIndex >= 0 && colorIndex < COLORS.size) {
                 val entry = COLORS[colorIndex]
                 val color = resolveColor(themed, entry.attr)
-                views.setInt(com.coobyk.bignote.R.id.color_swatch, "setBackgroundColor", color)
+                views.setInt(com.coobyk.bignote.R.id.color_widget_container, "setBackgroundColor", color)
+                // Use onSurface for light backgrounds, surface for dark backgrounds
+                val luminance = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0
+                val textColor = if (luminance > 0.5) onSurface else surface
+                views.setTextColor(com.coobyk.bignote.R.id.color_name, textColor)
                 views.setTextViewText(com.coobyk.bignote.R.id.color_name, entry.name)
             } else {
-                views.setInt(com.coobyk.bignote.R.id.color_swatch, "setBackgroundColor", onSurface)
+                views.setInt(com.coobyk.bignote.R.id.color_widget_container, "setBackgroundColor", surface)
+                views.setTextColor(com.coobyk.bignote.R.id.color_name, onSurface)
                 views.setTextViewText(com.coobyk.bignote.R.id.color_name, "Tap to cycle")
             }
 
