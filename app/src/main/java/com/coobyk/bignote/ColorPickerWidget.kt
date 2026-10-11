@@ -44,7 +44,7 @@ class ColorPickerWidget : AppWidgetProvider() {
     companion object {
         const val ACTION_CYCLE = "com.coobyk.bignote.ACTION_CYCLE_COLOR"
 
-        data class ColorEntry(val name: String, val attr: Int)
+        data class ColorEntry(val name: String, val attr: Int, val blend: List<Int> = emptyList(), val weights: List<Float> = emptyList())
 
         val COLORS = listOf(
             ColorEntry("primary", MR.attr.colorPrimary),
@@ -70,6 +70,15 @@ class ColorPickerWidget : AppWidgetProvider() {
             ColorEntry("surfaceContainerLowest", MR.attr.colorSurfaceContainerLowest),
             ColorEntry("outline", MR.attr.colorOutline),
             ColorEntry("outlineVariant", MR.attr.colorOutlineVariant),
+            // Blends of the three containers
+            ColorEntry("mix 3equal", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(1f, 1f, 1f)),
+            ColorEntry("mix P60 S25 T15", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.60f, 0.25f, 0.15f)),
+            ColorEntry("mix P40 S35 T25", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.40f, 0.35f, 0.25f)),
+            ColorEntry("mix P25 S40 T35", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.25f, 0.40f, 0.35f)),
+            ColorEntry("mix P15 S30 T55", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.15f, 0.30f, 0.55f)),
+            ColorEntry("mix P50 T50", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorTertiaryContainer), listOf(0.50f, 0.50f)),
+            ColorEntry("mix S50 T50", 0, listOf(MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.50f, 0.50f)),
+            ColorEntry("mix P50 S50", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer), listOf(0.50f, 0.50f)),
         )
 
         fun updateAll(context: Context) {
@@ -89,6 +98,19 @@ class ColorPickerWidget : AppWidgetProvider() {
             return color
         }
 
+        private fun blendColors(context: Context, attrs: List<Int>, weights: List<Float>): Int {
+            val totalWeight = weights.sum()
+            var r = 0f; var g = 0f; var b = 0f
+            for ((i, attr) in attrs.withIndex()) {
+                val c = resolveColor(context, attr)
+                val w = weights.getOrElse(i) { 1f } / totalWeight
+                r += Color.red(c) * w
+                g += Color.green(c) * w
+                b += Color.blue(c) * w
+            }
+            return Color.rgb(r.toInt().coerceIn(0, 255), g.toInt().coerceIn(0, 255), b.toInt().coerceIn(0, 255))
+        }
+
         private fun updateWidget(
             context: Context,
             manager: AppWidgetManager,
@@ -105,9 +127,12 @@ class ColorPickerWidget : AppWidgetProvider() {
 
             if (colorIndex >= 0 && colorIndex < COLORS.size) {
                 val entry = COLORS[colorIndex]
-                val color = resolveColor(themed, entry.attr)
+                val color = if (entry.blend.isNotEmpty()) {
+                    blendColors(themed, entry.blend, entry.weights)
+                } else {
+                    resolveColor(themed, entry.attr)
+                }
                 views.setInt(com.coobyk.bignote.R.id.color_widget_container, "setBackgroundColor", color)
-                // Use onSurface for light backgrounds, surface for dark backgrounds
                 val luminance = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0
                 val textColor = if (luminance > 0.5) onSurface else surface
                 views.setTextColor(com.coobyk.bignote.R.id.color_name, textColor)
