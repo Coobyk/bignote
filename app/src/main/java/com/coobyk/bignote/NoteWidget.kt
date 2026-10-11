@@ -1,17 +1,15 @@
 package com.coobyk.bignote
 
 import android.app.PendingIntent
-import android.app.WallpaperManager
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.os.Build
 import android.view.ContextThemeWrapper
 import android.widget.RemoteViews
 import com.google.android.material.R
+import com.google.android.material.color.DynamicColors
 
 class NoteWidget : AppWidgetProvider() {
 
@@ -41,24 +39,6 @@ class NoteWidget : AppWidgetProvider() {
             return color
         }
 
-        private fun deriveSurfaceFromWallpaper(context: Context): Int? {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return null
-            return try {
-                val wm = WallpaperManager.getInstance(context)
-                val colors = wm.getWallpaperColors(WallpaperManager.FLAG_SYSTEM) ?: return null
-                val primary = colors.primaryColor
-                // Derive a light tinted surface from the wallpaper's primary color
-                val hsv = FloatArray(3)
-                Color.colorToHSV(primary.toArgb(), hsv)
-                // Keep hue, reduce saturation for subtlety, high lightness for surface
-                hsv[1] = hsv[1] * 0.12f  // very subtle saturation
-                hsv[2] = 0.96f            // light surface
-                Color.HSVToColor(hsv)
-            } catch (e: Exception) {
-                null
-            }
-        }
-
         private fun updateWidget(
             context: Context,
             manager: AppWidgetManager,
@@ -67,11 +47,10 @@ class NoteWidget : AppWidgetProvider() {
             val prefs = context.getSharedPreferences("bignote", Context.MODE_PRIVATE)
             val text = prefs.getString("text", "") ?: ""
 
-            val themed = ContextThemeWrapper(context, com.coobyk.bignote.R.style.Theme_BigNote)
+            val dynamicContext = DynamicColors.wrapContextIfAvailable(context)
+            val themed = ContextThemeWrapper(dynamicContext, com.coobyk.bignote.R.style.Theme_BigNote)
 
-            // Try wallpaper-derived color first, fall back to theme color
-            val surface = deriveSurfaceFromWallpaper(context)
-                ?: resolveColor(themed, R.attr.colorSurfaceContainer)
+            val surface = resolveColor(themed, R.attr.colorSurfaceContainer)
             val onSurface = resolveColor(themed, R.attr.colorOnSurface)
 
             val views = RemoteViews(context.packageName, com.coobyk.bignote.R.layout.widget_note)
