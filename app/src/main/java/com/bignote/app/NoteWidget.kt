@@ -47,7 +47,7 @@ class NoteWidget : AppWidgetProvider() {
             val text = prefs.getString("text", "") ?: ""
 
             val themed = ContextThemeWrapper(context, com.bignote.app.R.style.Theme_BigNote)
-            val surface = resolveColor(themed, R.attr.colorSurfaceContainerLow)
+            val surface = 0xFFFBEDF3.toInt()
             val onSurface = resolveColor(themed, R.attr.colorOnSurface)
 
             val views = RemoteViews(context.packageName, com.bignote.app.R.layout.widget_note)
