@@ -52,7 +52,7 @@ class NoteWidget : AppWidgetProvider() {
 
             val views = RemoteViews(context.packageName, com.bignote.app.R.layout.widget_note)
             views.setTextViewText(com.bignote.app.R.id.widget_text, text.ifEmpty { "Write it down…" })
-            views.setInt(com.bignote.app.R.id.widget_container, "setBackgroundColor", surface)
+            views.setInt(com.bignote.app.R.id.widget_content, "setBackgroundColor", surface)
             views.setTextColor(com.bignote.app.R.id.widget_text, onSurface)
 
             val intent = Intent(context, MainActivity::class.java)

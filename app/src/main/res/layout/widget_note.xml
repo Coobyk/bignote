@@ -1,18 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="12dp">
+    android:background="@drawable/widget_rounded"
+    android:clipToOutline="true"
+    android:clipChildren="true">
 
-    <TextView
-        android:id="@+id/widget_text"
+    <LinearLayout
+        android:id="@+id/widget_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:textSize="18sp"
-        android:lineSpacingMultiplier="1.2"
-        android:maxLines="30"
-        android:ellipsize="end"
-        android:text="Write it down…" />
-</LinearLayout>
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <TextView
+            android:id="@+id/widget_text"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="18sp"
+            android:lineSpacingMultiplier="1.2"
+            android:maxLines="30"
+            android:ellipsize="end"
+            android:text="Write it down…" />
+    </LinearLayout>
+</FrameLayout>
