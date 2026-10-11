@@ -6,8 +6,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
+import android.view.ContextThemeWrapper
 import android.widget.RemoteViews
+import com.google.android.material.R
 
 class NoteWidget : AppWidgetProvider() {
 
@@ -30,6 +31,13 @@ class NoteWidget : AppWidgetProvider() {
             }
         }
 
+        private fun resolveColor(context: Context, attr: Int): Int {
+            val ta = context.obtainStyledAttributes(intArrayOf(attr))
+            val color = ta.getColor(0, 0)
+            ta.recycle()
+            return color
+        }
+
         private fun updateWidget(
             context: Context,
             manager: AppWidgetManager,
@@ -38,26 +46,21 @@ class NoteWidget : AppWidgetProvider() {
             val prefs = context.getSharedPreferences("bignote", Context.MODE_PRIVATE)
             val text = prefs.getString("text", "") ?: ""
 
-            val uiMode = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-            val isDark = uiMode == Configuration.UI_MODE_NIGHT_YES
+            val themed = ContextThemeWrapper(context, com.bignote.app.R.style.Theme_BigNote)
+            val surface = resolveColor(themed, R.attr.colorSurface)
+            val onSurface = resolveColor(themed, R.attr.colorOnSurface)
 
-            val views = RemoteViews(context.packageName, R.layout.widget_note)
-            views.setTextViewText(R.id.widget_text, text.ifEmpty { "Write it down…" })
-
-            if (isDark) {
-                views.setInt(R.id.widget_container, "setBackgroundResource", R.drawable.widget_background_dark)
-                views.setTextColor(R.id.widget_text, 0xFFFFFFFF.toInt())
-            } else {
-                views.setInt(R.id.widget_container, "setBackgroundResource", R.drawable.widget_background_light)
-                views.setTextColor(R.id.widget_text, 0xFF111111.toInt())
-            }
+            val views = RemoteViews(context.packageName, com.bignote.app.R.layout.widget_note)
+            views.setTextViewText(com.bignote.app.R.id.widget_text, text.ifEmpty { "Write it down…" })
+            views.setInt(com.bignote.app.R.id.widget_container, "setBackgroundColor", surface)
+            views.setTextColor(com.bignote.app.R.id.widget_text, onSurface)
 
             val intent = Intent(context, MainActivity::class.java)
             val pendingIntent = PendingIntent.getActivity(
                 context, 0, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.widget_container, pendingIntent)
+            views.setOnClickPendingIntent(com.bignote.app.R.id.widget_container, pendingIntent)
 
             manager.updateAppWidget(appWidgetId, views)
         }

@@ -4,15 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="12dp"
-    android:background="@drawable/widget_background_dark">
+    android:padding="12dp">
 
     <TextView
         android:id="@+id/widget_text"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:textSize="18sp"
-        android:textColor="#FFFFFFFF"
         android:lineSpacingMultiplier="1.2"
         android:maxLines="30"
         android:ellipsize="end"
