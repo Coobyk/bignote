@@ -1,4 +1,4 @@
-package com.bignote.app
+package com.coobyk.bignote
 
 import android.os.Bundle
 import android.view.Gravity

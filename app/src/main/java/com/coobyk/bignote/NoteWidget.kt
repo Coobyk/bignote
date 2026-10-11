@@ -1,4 +1,4 @@
-package com.bignote.app
+package com.coobyk.bignote
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -48,22 +48,22 @@ class NoteWidget : AppWidgetProvider() {
             val text = prefs.getString("text", "") ?: ""
 
             val dynamicContext = DynamicColors.wrapContextIfAvailable(context)
-            val themed = ContextThemeWrapper(dynamicContext, com.bignote.app.R.style.Theme_BigNote)
+            val themed = ContextThemeWrapper(dynamicContext, com.coobyk.bignote.R.style.Theme_BigNote)
 
             val surface = resolveColor(themed, R.attr.colorSurfaceContainer)
             val onSurface = resolveColor(themed, R.attr.colorOnSurface)
 
-            val views = RemoteViews(context.packageName, com.bignote.app.R.layout.widget_note)
-            views.setTextViewText(com.bignote.app.R.id.widget_text, text.ifEmpty { "Write it down…" })
-            views.setInt(com.bignote.app.R.id.widget_content, "setBackgroundColor", surface)
-            views.setTextColor(com.bignote.app.R.id.widget_text, onSurface)
+            val views = RemoteViews(context.packageName, com.coobyk.bignote.R.layout.widget_note)
+            views.setTextViewText(com.coobyk.bignote.R.id.widget_text, text.ifEmpty { "Write it down…" })
+            views.setInt(com.coobyk.bignote.R.id.widget_content, "setBackgroundColor", surface)
+            views.setTextColor(com.coobyk.bignote.R.id.widget_text, onSurface)
 
             val intent = Intent(context, MainActivity::class.java)
             val pendingIntent = PendingIntent.getActivity(
                 context, 0, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(com.bignote.app.R.id.widget_container, pendingIntent)
+            views.setOnClickPendingIntent(com.coobyk.bignote.R.id.widget_container, pendingIntent)
 
             manager.updateAppWidget(appWidgetId, views)
         }

@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.bignote.app"
+    namespace = "com.coobyk.bignote"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.bignote.app"
+        applicationId = "com.coobyk.bignote"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
