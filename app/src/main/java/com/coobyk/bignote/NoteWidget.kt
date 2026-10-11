@@ -50,12 +50,12 @@ class NoteWidget : AppWidgetProvider() {
             val dynamicContext = DynamicColors.wrapContextIfAvailable(context)
             val themed = ContextThemeWrapper(dynamicContext, com.coobyk.bignote.R.style.Theme_BigNote)
 
-            // Blend tertiaryContainer 25% + surfaceContainerLow 75% to match Nothing OS tint (#FBEDF3)
-            val tc = resolveColor(themed, R.attr.colorTertiaryContainer)
+            // Blend surfaceContainerLow 60% + surfaceContainerHigh 40% to match Nothing OS tint (#EEF0F7)
             val scl = resolveColor(themed, R.attr.colorSurfaceContainerLow)
-            val r = (android.graphics.Color.red(tc) * 0.25f + android.graphics.Color.red(scl) * 0.75f).toInt()
-            val g = (android.graphics.Color.green(tc) * 0.25f + android.graphics.Color.green(scl) * 0.75f).toInt()
-            val b = (android.graphics.Color.blue(tc) * 0.25f + android.graphics.Color.blue(scl) * 0.75f).toInt()
+            val sch = resolveColor(themed, R.attr.colorSurfaceContainerHigh)
+            val r = (android.graphics.Color.red(scl) * 0.60f + android.graphics.Color.red(sch) * 0.40f).toInt()
+            val g = (android.graphics.Color.green(scl) * 0.60f + android.graphics.Color.green(sch) * 0.40f).toInt()
+            val b = (android.graphics.Color.blue(scl) * 0.60f + android.graphics.Color.blue(sch) * 0.40f).toInt()
             val surface = android.graphics.Color.rgb(r.coerceIn(0,255), g.coerceIn(0,255), b.coerceIn(0,255))
             val onSurface = resolveColor(themed, R.attr.colorOnSurface)
 
