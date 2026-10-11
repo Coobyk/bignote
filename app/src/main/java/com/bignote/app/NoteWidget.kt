@@ -9,6 +9,7 @@ import android.content.Intent
 import android.view.ContextThemeWrapper
 import android.widget.RemoteViews
 import com.google.android.material.R
+import com.google.android.material.color.DynamicColors
 
 class NoteWidget : AppWidgetProvider() {
 
@@ -46,8 +47,10 @@ class NoteWidget : AppWidgetProvider() {
             val prefs = context.getSharedPreferences("bignote", Context.MODE_PRIVATE)
             val text = prefs.getString("text", "") ?: ""
 
-            val themed = ContextThemeWrapper(context, com.bignote.app.R.style.Theme_BigNote)
-            val surface = 0xFFFBEDF3.toInt()
+            val dynamicContext = DynamicColors.wrapContextIfAvailable(context)
+            val themed = ContextThemeWrapper(dynamicContext, com.bignote.app.R.style.Theme_BigNote)
+
+            val surface = resolveColor(themed, R.attr.colorSurfaceContainer)
             val onSurface = resolveColor(themed, R.attr.colorOnSurface)
 
             val views = RemoteViews(context.packageName, com.bignote.app.R.layout.widget_note)
