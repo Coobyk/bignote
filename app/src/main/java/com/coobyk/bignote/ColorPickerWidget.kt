@@ -7,9 +7,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
-import android.view.ContextThemeWrapper
 import android.widget.RemoteViews
-import com.google.android.material.R as MR
+import kotlin.reflect.full.memberProperties
 
 class ColorPickerWidget : AppWidgetProvider() {
 
@@ -44,51 +43,33 @@ class ColorPickerWidget : AppWidgetProvider() {
     companion object {
         const val ACTION_CYCLE = "com.coobyk.bignote.ACTION_CYCLE_COLOR"
 
-        data class ColorEntry(val name: String, val attr: Int, val blend: List<Int> = emptyList(), val weights: List<Float> = emptyList())
+        /**
+         * Each entry names a field on NothingTintEngine.Tint.
+         * Tint is generated live from wallpaper via SchemeTonalSpot.
+         */
+        data class ColorEntry(val name: String, val tintField: String)
 
         val COLORS = listOf(
-            ColorEntry("primary", MR.attr.colorPrimary),
-            ColorEntry("onPrimary", MR.attr.colorOnPrimary),
-            ColorEntry("primaryContainer", MR.attr.colorPrimaryContainer),
-            ColorEntry("onPrimaryContainer", MR.attr.colorOnPrimaryContainer),
-            ColorEntry("secondary", MR.attr.colorSecondary),
-            ColorEntry("onSecondary", MR.attr.colorOnSecondary),
-            ColorEntry("secondaryContainer", MR.attr.colorSecondaryContainer),
-            ColorEntry("onSecondaryContainer", MR.attr.colorOnSecondaryContainer),
-            ColorEntry("tertiary", MR.attr.colorTertiary),
-            ColorEntry("onTertiary", MR.attr.colorOnTertiary),
-            ColorEntry("tertiaryContainer", MR.attr.colorTertiaryContainer),
-            ColorEntry("onTertiaryContainer", MR.attr.colorOnTertiaryContainer),
-            ColorEntry("surface", MR.attr.colorSurface),
-            ColorEntry("onSurface", MR.attr.colorOnSurface),
-            ColorEntry("surfaceVariant", MR.attr.colorSurfaceVariant),
-            ColorEntry("onSurfaceVariant", MR.attr.colorOnSurfaceVariant),
-            ColorEntry("surfaceContainer", MR.attr.colorSurfaceContainer),
-            ColorEntry("surfaceContainerLow", MR.attr.colorSurfaceContainerLow),
-            ColorEntry("surfaceContainerHigh", MR.attr.colorSurfaceContainerHigh),
-            ColorEntry("surfaceContainerHighest", MR.attr.colorSurfaceContainerHighest),
-            ColorEntry("surfaceContainerLowest", MR.attr.colorSurfaceContainerLowest),
-            ColorEntry("outline", MR.attr.colorOutline),
-            ColorEntry("outlineVariant", MR.attr.colorOutlineVariant),
-            // Best matches for Nothing OS tint (#EEF0F7 with blue wallpaper)
-            ColorEntry("BEST scl60 sch40", 0, listOf(MR.attr.colorSurfaceContainerLow, MR.attr.colorSurfaceContainerHigh), listOf(0.60f, 0.40f)),
-            ColorEntry("scl50 sch50", 0, listOf(MR.attr.colorSurfaceContainerLow, MR.attr.colorSurfaceContainerHigh), listOf(0.50f, 0.50f)),
-            ColorEntry("scl65 sch35", 0, listOf(MR.attr.colorSurfaceContainerLow, MR.attr.colorSurfaceContainerHigh), listOf(0.65f, 0.35f)),
-            ColorEntry("scl70 sch30", 0, listOf(MR.attr.colorSurfaceContainerLow, MR.attr.colorSurfaceContainerHigh), listOf(0.70f, 0.30f)),
-            ColorEntry("sc76 scl24", 0, listOf(MR.attr.colorSurfaceContainer, MR.attr.colorSurfaceContainerLow), listOf(0.76f, 0.24f)),
-            ColorEntry("sc alone", MR.attr.colorSurfaceContainer),
-            // Blends of the three containers
-            ColorEntry("mix 3equal", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(1f, 1f, 1f)),
-            ColorEntry("mix P60 S25 T15", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.60f, 0.25f, 0.15f)),
-            ColorEntry("mix P40 S35 T25", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.40f, 0.35f, 0.25f)),
-            ColorEntry("mix P25 S40 T35", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.25f, 0.40f, 0.35f)),
-            ColorEntry("mix P15 S30 T55", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.15f, 0.30f, 0.55f)),
-            ColorEntry("mix P50 T50", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorTertiaryContainer), listOf(0.50f, 0.50f)),
-            ColorEntry("mix S50 T50", 0, listOf(MR.attr.colorSecondaryContainer, MR.attr.colorTertiaryContainer), listOf(0.50f, 0.50f)),
-            ColorEntry("mix P50 S50", 0, listOf(MR.attr.colorPrimaryContainer, MR.attr.colorSecondaryContainer), listOf(0.50f, 0.50f)),
+            ColorEntry("source", "sourceColor"),
+            ColorEntry("surface", "surface"),
+            ColorEntry("surfaceContainerLowest", "surfaceContainerLowest"),
+            ColorEntry("surfaceContainerLow", "surfaceContainerLow"),
+            ColorEntry("surfaceContainer", "surfaceContainer"),
+            ColorEntry("surfaceContainerHigh", "surfaceContainerHigh"),
+            ColorEntry("surfaceContainerHighest", "surfaceContainerHighest"),
+            ColorEntry("onSurface", "onSurface"),
+            ColorEntry("surfaceVariant", "surfaceVariant"),
+            ColorEntry("onSurfaceVariant", "onSurfaceVariant"),
+            ColorEntry("primaryContainer", "primaryContainer"),
+            ColorEntry("onPrimaryContainer", "onPrimaryContainer"),
+            ColorEntry("secondaryContainer", "secondaryContainer"),
+            ColorEntry("onSecondaryContainer", "onSecondaryContainer"),
+            ColorEntry("tertiaryContainer", "tertiaryContainer"),
+            ColorEntry("onTertiaryContainer", "onTertiaryContainer"),
         )
 
         fun updateAll(context: Context) {
+            NothingTintEngine.invalidate()
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, ColorPickerWidget::class.java))
             val prefs = context.getSharedPreferences("colorpicker", Context.MODE_PRIVATE)
@@ -98,24 +79,9 @@ class ColorPickerWidget : AppWidgetProvider() {
             }
         }
 
-        private fun resolveColor(context: Context, attr: Int): Int {
-            val ta = context.obtainStyledAttributes(intArrayOf(attr))
-            val color = ta.getColor(0, 0)
-            ta.recycle()
-            return color
-        }
-
-        private fun blendColors(context: Context, attrs: List<Int>, weights: List<Float>): Int {
-            val totalWeight = weights.sum()
-            var r = 0f; var g = 0f; var b = 0f
-            for ((i, attr) in attrs.withIndex()) {
-                val c = resolveColor(context, attr)
-                val w = weights.getOrElse(i) { 1f } / totalWeight
-                r += Color.red(c) * w
-                g += Color.green(c) * w
-                b += Color.blue(c) * w
-            }
-            return Color.rgb(r.toInt().coerceIn(0, 255), g.toInt().coerceIn(0, 255), b.toInt().coerceIn(0, 255))
+        private fun resolveTintColor(tint: NothingTintEngine.Tint, field: String): Int {
+            val prop = NothingTintEngine.Tint::class.memberProperties.find { it.name == field }
+            return prop?.get(tint) as? Int ?: tint.surface
         }
 
         private fun updateWidget(
@@ -124,29 +90,20 @@ class ColorPickerWidget : AppWidgetProvider() {
             appWidgetId: Int,
             colorIndex: Int
         ) {
-            val dynamicContext = com.google.android.material.color.DynamicColors.wrapContextIfAvailable(context)
-            val themed = ContextThemeWrapper(dynamicContext, com.coobyk.bignote.R.style.Theme_BigNote)
-
-            val surface = resolveColor(themed, MR.attr.colorSurface)
-            val onSurface = resolveColor(themed, MR.attr.colorOnSurface)
-
+            val tint = NothingTintEngine.get(context)
             val views = RemoteViews(context.packageName, com.coobyk.bignote.R.layout.widget_color_picker)
 
             if (colorIndex >= 0 && colorIndex < COLORS.size) {
                 val entry = COLORS[colorIndex]
-                val color = if (entry.blend.isNotEmpty()) {
-                    blendColors(themed, entry.blend, entry.weights)
-                } else {
-                    resolveColor(themed, entry.attr)
-                }
+                val color = resolveTintColor(tint, entry.tintField)
                 views.setInt(com.coobyk.bignote.R.id.color_widget_container, "setBackgroundColor", color)
                 val luminance = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0
-                val textColor = if (luminance > 0.5) onSurface else surface
+                val textColor = if (luminance > 0.5) tint.onSurface else tint.surface
                 views.setTextColor(com.coobyk.bignote.R.id.color_name, textColor)
                 views.setTextViewText(com.coobyk.bignote.R.id.color_name, entry.name)
             } else {
-                views.setInt(com.coobyk.bignote.R.id.color_widget_container, "setBackgroundColor", surface)
-                views.setTextColor(com.coobyk.bignote.R.id.color_name, onSurface)
+                views.setInt(com.coobyk.bignote.R.id.color_widget_container, "setBackgroundColor", tint.surface)
+                views.setTextColor(com.coobyk.bignote.R.id.color_name, tint.onSurface)
                 views.setTextViewText(com.coobyk.bignote.R.id.color_name, "Tap to cycle")
             }
 
