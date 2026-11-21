@@ -7,9 +7,13 @@ import android.content.Intent
 class WallpaperChangeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_WALLPAPER_CHANGED) {
-            NothingTintEngine.invalidate()
-            NoteWidget.updateAll(context)
-            ColorPickerWidget.updateAll(context)
+            try {
+                NothingTintEngine.invalidate()
+                NoteWidget.updateAll(context)
+                ColorPickerWidget.updateAll(context)
+            } catch (e: Exception) {
+                android.util.Log.e("WallpaperChangeReceiver", "Widget refresh failed", e)
+            }
         }
     }
 }
