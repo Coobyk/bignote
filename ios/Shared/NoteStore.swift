@@ -5,7 +5,15 @@ enum NoteStore {
     private static let noteKey = "text"
 
     static var defaults: UserDefaults {
-        UserDefaults(suiteName: appGroupID) ?? .standard
+        UserDefaults(suiteName: resolvedAppGroupID) ?? .standard
+    }
+
+    private static var resolvedAppGroupID: String {
+        if let groups = Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String],
+           let group = groups.first {
+            return group
+        }
+        return appGroupID
     }
 
     static var text: String {
