@@ -105,9 +105,7 @@ struct ColorPickerWidgetView: View {
             : nil
         let background = selected?.color(for: colorScheme)
             ?? BigNotePalette.entries.first { $0.name == "surface" }!.color(for: colorScheme)
-        let foreground = background.isLight()
-            ? BigNotePalette.entries.first { $0.name == "onSurface" }!.color(for: colorScheme)
-            : BigNotePalette.entries.first { $0.name == "surface" }!.color(for: colorScheme)
+        let foreground = background.isLight() ? Color(hex: 0x1D1B20) : Color(hex: 0xE6E0E9)
 
         Button(intent: CycleColorIntent()) {
             VStack(alignment: .leading, spacing: 8) {
