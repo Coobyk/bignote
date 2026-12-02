@@ -16,7 +16,7 @@ cd ios
 ./build-ipa.sh
 ```
 
-The output is `ios/build/BigNote-unsigned.ipa`. It is intentionally unsigned. Sign it while sideloading with AltStore, Sideloadly, or another signer. A free Apple ID can be used, subject to Apple's normal free-provisioning limits.
+The output is `ios/build/BigNote-unsigned.ipa`. It has no developer signature; the binaries carry only placeholder ad-hoc signatures so the app-group capability remains visible to re-signing tools. Sign it while sideloading with AltStore, Sideloadly, or another signer. A free Apple ID can be used, subject to Apple's normal free-provisioning limits.
 
 The bundle identifiers are:
 

@@ -20,6 +20,17 @@ targets:
       - path: Shared
     info:
       path: BigNote/Info.plist
+      properties:
+        CFBundleDisplayName: BigNote
+        CFBundleURLTypes:
+          - CFBundleURLName: com.coobyk.bignote
+            CFBundleURLSchemes: [bignote]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+          - UIInterfaceOrientationPortraitUpsideDown
     entitlements:
       path: BigNote/BigNote.entitlements
     settings:
@@ -38,6 +49,10 @@ targets:
       - path: Shared
     info:
       path: BigNoteWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: BigNote Widgets
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
       path: BigNoteWidgets/BigNoteWidgets.entitlements
     settings:

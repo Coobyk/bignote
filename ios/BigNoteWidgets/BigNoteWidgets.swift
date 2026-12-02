@@ -46,7 +46,7 @@ struct NoteWidgetView: View {
             .padding(18)
             .multilineTextAlignment(.leading)
             .lineLimit(family == .systemSmall ? 5 : 10)
-            .background(background)
+            .containerBackground(background, for: .widget)
             .widgetURL(URL(string: "bignote://edit"))
     }
 
@@ -126,7 +126,7 @@ struct ColorPickerWidgetView: View {
             .padding(14)
         }
         .buttonStyle(.plain)
-        .background(background)
+        .containerBackground(background, for: .widget)
     }
 }
 
